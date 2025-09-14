@@ -1,0 +1,221 @@
+<!Doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M'bale Drip Store — About (Animated)</title>
+
+  <header>
+    
+  <nav class="navbar">
+    <ul>
+      <li><a href="Index.html">Home</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Products.html">Products</a></li>
+      <li><a href="Loan Services.html">Loan Services</a></li>
+      <li><a href="Derivery Services.html">Deriver </a></li>     
+      <li><a href="contacts.html">Contact Us</a></li>
+      <li><a href="Shop.html">Shop</a></li>
+    </ul>
+  </nav>
+
+    <header>
+  <style>
+    
+    :root{
+      --bg: #f9f9f9;
+      --card: #fff;
+      --text: #333;
+      --muted: #555;
+      --accent: #1e90ff;
+    }
+
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:flex-start; justify-content:center; padding:40px;
+    }
+
+    .about-card{
+      max-width:880px;
+      width:100%;
+      background:var(--card);
+      border-radius:12px;
+      padding:40px;
+      box-shadow:0 8px 30px rgba(20,20,40,0.06);
+    }
+
+    h2{ font-size:32px; color:var(--text); margin:0 0 12px 0 }
+    .lead{ font-size:18px; color:var(--muted); line-height:1.6; margin-bottom:20px }
+
+    /* Animated sentence area */
+    .animated-sentence{
+      display:inline-block;
+      font-weight:600;
+      padding:6px 0;
+      min-height:1.4em; /* prevents layout jump */
+      vertical-align:middle;
+    }
+
+    .sentence-wrap{
+      display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    }
+
+    .sentence-text{
+      display:inline-block;
+      transition: opacity 500ms ease, transform 500ms ease, color 400ms ease;
+      opacity:0;
+      transform: translateY(6px);
+      white-space:nowrap;
+      font-size:18px;
+      color:var(--muted);
+    }
+
+    .sentence-text.visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* small headings for subsections */
+    h3{ font-size:24px; color:#222; margin-top:30px }
+    ul{ font-size:18px; color:var(--muted); line-height:1.6 }
+
+    /* tiny helper: pause on hover */
+    .about-card:hover .sentence-text{ transition-duration:350ms }
+
+    /* responsive */
+    @media (max-width:600px){
+      .about-card{ padding:20px }
+      h2{ font-size:26px }
+    }
+    nav {
+      background-color: #333;
+      align-items:center ;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background-color: #575757;
+    }
+
+
+  </style>
+</head>
+<body>
+  <section class="about-card" id="about">
+    <h2>About Us</h2>
+
+    <p class="lead">
+      Welcome to <strong>M'bale Drip Store</strong>, 
+      <span class="sentence-wrap" aria-live="polite">
+        <!-- sentence-text elements will be inserted/managed by JS for the animated effect -->
+        <span id="sentence" class="sentence-text" aria-hidden="true"></span>
+      </span>
+    </p>
+
+    <h3>Our Products</h3>
+    <ul>
+      <li>Clothing &amp; Fashion: Shoes, sneakers, slippers, sweatpants, t-shirts, shirts, trousers</li>
+      <li>Phones &amp; Accessories: Latest smartphones, chargers, cases, earphones, and more</li>
+      <li>Gadgets: Smart and innovative gadgets to enhance your daily life</li>
+    </ul>
+
+    <h3>Simple Loans</h3>
+    <p class="lead">
+      <span class="sentence-wrap">
+        <span id="loan-sentence" class="sentence-text" aria-hidden="true"></span>
+      </span>
+    </p>
+
+    <h3>Fast Delivery via Platinum Courier</h3>
+    <p class="lead">
+      <span class="sentence-wrap">
+        <span id="delivery-sentence" class="sentence-text" aria-hidden="true"></span>
+      </span>
+    </p>
+  </section>
+
+  <script>
+    (function(){
+      // three independent sentence lists (you can combine or separate as you like)
+      const introSentences = [
+        "your one-stop destination for quality products.",
+        "offering simple loan solutions to make shopping easier.",
+        "and fast, reliable delivery to your door—wherever you are in the country."
+      ];
+
+      const loanSentences = [
+        "Affordable and flexible loan services tailored to you.",
+        "Apply in a few simple steps — no heavy paperwork.",
+        "Repayment options that fit your budget."
+      ];
+
+      const deliverySentences = [
+        "We partner with Platinum Courier for fast deliveries.",
+        "Track your order from dispatch to doorstep.",
+        "Secure packaging and reliable handling every time."
+      ];
+
+      // color palette to cycle through (feel free to change)
+      const colors = ['#e94e77','#ffa94d','#00a3e0','#6f42c1','#20c997','#ff6b6b','#8ac926'];
+
+      // generic rotator factory
+      function makeRotator(elementId, items, interval){
+        const el = document.getElementById(elementId);
+        if(!el) return;
+        let idx = 0;
+        el.textContent = '';
+
+        function showNext(){
+          // prepare text
+          const text = items[idx % items.length];
+          // set color and text
+          el.style.color = colors[idx % colors.length];
+          // fade-out then replace then fade-in for smoothness
+          el.classList.remove('visible');
+          // wait for opacity transition to finish (match CSS 500ms)
+          setTimeout(()=>{
+            el.textContent = text;
+            el.setAttribute('aria-hidden','false');
+            el.classList.add('visible');
+          }, 200);
+
+          idx++;
+        }
+
+        // initial show
+        showNext();
+        const timer = setInterval(showNext, interval);
+
+        // pause on hover/focus for accessibility
+        el.addEventListener('mouseenter', ()=> clearInterval(timer));
+        el.addEventListener('focus', ()=> clearInterval(timer));
+
+        return { stop: ()=> clearInterval(timer) };
+      }
+
+      // create rotators with different timings if desired
+      makeRotator('sentence', introSentences, 2800);
+      makeRotator('loan-sentence', loanSentences, 3000);
+      makeRotator('delivery-sentence', deliverySentences, 3200);
+
+      // OPTIONAL: if you want the sentence to read naturally after the static phrase
+      // you can keep the rest of the line in the HTML and only animate the fragment.
+
+    })();
+  </script>
+</body>
+</html>
